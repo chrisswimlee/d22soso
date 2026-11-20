@@ -74,6 +74,15 @@ export const SECTORS = [
             { label: "Full gaming archive", href: "../gaming.html" },
           ],
         },
+        {
+          type: "links",
+          title: "Coverage at the time",
+          items: [
+            { label: "Wired · PGL Season 4 finals, May 1999", href: "https://www.wired.com/1999/05/new-gaming-kings-crowned/" },
+            { label: "GameSpot · PGL Season 4 finals, May 1999", href: "https://www.gamespot.com/articles/pgl-season-4-ends/1100-2451416/" },
+            { label: "San Jose Mercury News · May 8, 1999", href: "../classic.html#archive" },
+          ],
+        },
       ],
     },
   },
@@ -194,6 +203,16 @@ export const SECTORS = [
           ],
         },
         {
+          type: "monitors",
+          title: "On screen",
+          items: [
+            { title: "Brain Games", source: "National Geographic · poker player · 2020", href: "https://www.imdb.com/title/tt11655668/" },
+            { title: "World Series of Poker", source: "2023 Main Event final table · Day 1", href: "https://www.imdb.com/title/tt30487259/" },
+            { title: "Live at the Bike", source: "Commentator since 2016 · co-executive producer", href: "https://www.imdb.com/title/tt3450396/" },
+            { title: "Big Bet Poker", source: "Segment producer & writer · 2022–23", href: "https://www.imdb.com/title/tt31452156/" },
+          ],
+        },
+        {
           type: "facts",
           items: [
             ["WSOP", "Talent Manager, Media Team · Vlogger Program"],
@@ -202,7 +221,7 @@ export const SECTORS = [
             ["Global Poker", "Bankroll Challenge · 1st"],
           ],
         },
-        { type: "links", items: [{ label: "Poker room on the classic site", href: "../classic.html#poker" }] },
+        { type: "links", items: [{ label: "Poker room on the classic site", href: "../classic.html#poker" }, { label: "Full credits on IMDb", href: "https://www.imdb.com/name/nm9268931/" }] },
       ],
     },
   },
@@ -357,6 +376,7 @@ export const SECTORS = [
             { label: "Instagram", href: "https://www.instagram.com/D22_soso/" },
             { label: "YouTube", href: "https://www.youtube.com/@WayneChiangPoker" },
             { label: "Liquipedia", href: "https://liquipedia.net/starcraft/Soso" },
+            { label: "IMDb", href: "https://www.imdb.com/name/nm9268931/" },
           ],
         },
       ],

@@ -104,6 +104,35 @@ Single source of truth for the public portfolio. Confidence tiers:
 
 ---
 
+## 4a. Media Appearances & Press
+
+### Screen (IMDb nm9268931)
+
+| Appearance | Detail | Tier |
+|------|------|------|
+| *How I Met Your Mother* (CBS) | "Asian Guy at the Bar" (uncredited), S6E2 "Cleaning House" (Sep 27 2010) and S6E3 "Unfinished" (Oct 4 2010) | PUBLIC-VERIFIED |
+| *Brain Games* (Nat Geo) | Self — Poker Player; S8E2 "Ted Danson: Fact or Fiction" (Jan 20 2020) | PUBLIC-VERIFIED |
+| *World Series of Poker* | Self; "WSOP 2023 Main Event – Final Table – Day 1" (2023) | PUBLIC-VERIFIED |
+| *Death by Fame* (Investigation Discovery) | Self; S3E2 "In the Shadow" (Jan 20 2025), the Sam Haskell IV / Mei Li Haskell case | PUBLIC-VERIFIED |
+| *Live at the Bike* | Self — Commentator (2016 on); co-executive producer. PokerNews (Sep 2019) names him as the stream's commentator | PUBLIC-VERIFIED |
+| *Big Bet Poker* (2022–23) | Actor (3 eps), segment producer, writer | PUBLIC-VERIFIED (IMDb only) |
+| *How to Change a Tire Like a Badass Bitch* (2017 video) | Actor | PUBLIC-VERIFIED (IMDb only) |
+| Unnamed StarCraft documentary | Participant; untitled / unreleased | FIRST-PARTY — do not name or describe until announced |
+| Unnamed Mei Li Haskell murder documentary | Participant; untitled / unreleased (separate from *Death by Fame*) | FIRST-PARTY — do not name or describe until announced |
+
+### Press
+
+| Outlet | Coverage | Tier |
+|------|------|------|
+| classic.battle.net (Blizzard) | Official Brood War Season I Finals battle reports, incl. Game 5 vs Chris_Low on Showdown (35:37) — `classic.battle.net/scc/br/bws1final5.shtml` | PUBLIC-VERIFIED |
+| *Wired* | "New Gaming Kings Crowned," Arik Hesseldahl, May 1999 — PGL Season 4 finals (Grrrr won StarCraft; Chiang 2nd). Full text not read; whether he is named is unconfirmed | PUBLIC-VERIFIED (event) / NEEDS-CONFIRMATION (named) |
+| GameSpot | "PGL Spring '99 Finals Begin" / "PGL Season 4 Ends" — finals May 21–22 1999, XS New York, Times Square. Whether he is named is unconfirmed | PUBLIC-VERIFIED (event) / NEEDS-CONFIRMATION (named) |
+| *San Jose Mercury News* | "Networking in Silicon Valley," May 8 1999 — "Names in gaming" sidebar (clipping on site) | FIRST-PARTY (clipping) |
+| Sports Seoul | 99 Sports Seoul Cup World Game Champion tournament (announced Seoul Shinmun, Jul 6 1999); plaque on site | PUBLIC-VERIFIED (event) / FIRST-PARTY (plaque) |
+| Wizards of the Coast, Sports Daily, PC Gamer | Not found online — need scans, dates, or titles before citing | NEEDS-CONFIRMATION |
+
+---
+
 ## 5. Reconciliation Log
 
 1. Finals opponent: Crexis = Chris Low (bio PDF reconciles Blizzard `Chris_Low` naming).
@@ -114,6 +143,7 @@ Single source of truth for the public portfolio. Confidence tiers:
 6. `sources/A Esports Real Time Strategy King.pdf` / `rts-king.md` (2026) supersedes older first-party dates for B.net vs Kali (Feb), Sports Seoul (#5), World Champions Invitational (Jul), and Battle.net “Top 20 Apr 1998–Dec 1999.”
 7. `sources/D22-soso inventor and Author.pdf` / `inventor-author.md` (2026) is the public copy for 2HH, Badugi Chase, and *Betting on Yourself*. Do not lead with house-edge percentages or the WEB framework on-site. Named Washington expansion: Silver Dollar Casino SeaTac + future Washington location (PDF typos “Futrure Washiington” / “Seatac” normalized on publish).
 8. `rts-king.md` (2026) casual-competitor addendum: Warcraft III US West, Clash Royale Challenger, League of Legends Diamond 5, Hearthstone Legend ranks, Once Upon a Galaxy #1 (PDF typo “Galazy” normalized).
+9. Sports Seoul date: site and `rts-king.md` say Jul 1999; Esports Earnings and Liquipedia date the 1999 Sports Seoul Cup finals **Aug 15 1999** (5th–8th, $861.09). The Jul 6 1999 Seoul Shinmun notice put regional qualifiers from Jul 1. NEEDS-CONFIRMATION before changing the published “Jul 1999.”
 
 ---
 
@@ -126,4 +156,8 @@ Single source of truth for the public portfolio. Confidence tiers:
 - WSGC 2 Hand Hold’Em approval PDF #3192
 - Kendall Hunt: *Betting on Yourself* author bio
 - Chasing Poker Greatness ep. 181; The Flow Show (Jeff Gross)
+- IMDb: Wayne Chiang (nm9268931) and episode pages (HIMYM tt1713733 / tt1723669; Brain Games tt11655668; Death by Fame tt35674518; WSOP 2023 tt30487259)
+- PokerNews (Sep 2019): Live at the Bike commentator
+- Wired (May 1999) “New Gaming Kings Crowned”; GameSpot “PGL Spring ’99 Finals Begin” / “PGL Season 4 Ends”
+- Seoul Shinmun (Jul 6 1999): 99 Sports Seoul Cup announcement
 - First-party: `rts-king.md` (RTS King PDF); `starcraftbio.md`; `inventor-author.md`

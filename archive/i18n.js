@@ -397,6 +397,7 @@ const SECTOR_T = {
         { title: "아카이브 인터뷰", items: [{ title: "Zombie Grub 인터뷰", source: "Case’s Ladder 시절, 그리고 첫 공식 월드 타이틀" }, { title: "Tasteless & Artosis 회고", source: "씬을 이끌어 온 캐스터들과 함께" }] },
         { title: "대회 기록", items: [["1996", "커맨드 앤 컨커 · Case’s Ladder 1위, 1v1 & 팀 · Team Synergy"], ["1997", "워크래프트 II · Kali 1v1 상위 3위 · Clan C4L과 팀 래더 1위"], ["1998년 4월", "스타크래프트 · Case’s Ladder 1위, 1v1 & 팀"], ["1998년 4월", "첫 스타크래프트 대회 우승 · Neutral Ground Mountain View"], ["1998년 10월", "첫 스타크래프트 대회 캐스터 · PGL 시즌 3"], ["1999년 2월", "Battle.net vs Kali · 2번 시드"], ["1999년 4월", "브루드 워 시즌 1 세계 챔피언 · 랜덤 · 2,500달러"], ["1999년 5월", "PGL 시즌 4 · 준우승 · 7,000달러"], ["1999년 6월", "미국 vs 캐나다 쇼케이스 · MVP, 3–0"], ["1999년 7월", "스포츠서울 #5 · 세계 챔피언 초청전 3위"], ["1999년 9월", "Battle.net 세계 챔피언십 결승 · 3위"]] },
         { title: "1차 자료", items: [{ label: "블리자드 시즌 1 결승 리포트" }, { label: "Liquipedia: Soso" }, { label: "전체 게이밍 아카이브" }] },
+        { title: "당시 보도", items: [{ label: "Wired · PGL 시즌 4 결승, 1999년 5월" }, { label: "GameSpot · PGL 시즌 4 결승, 1999년 5월" }, { label: "San Jose Mercury News · 1999년 5월 8일" }] },
       ] },
     },
     garden: {
@@ -423,8 +424,9 @@ const SECTOR_T = {
       exhibit: { kicker: "섹터 04 · 포커 & 미디어", title: "펠트에서 컨트롤룸으로", lede: "10년 넘게 하이스테이크스 포커 프로로 뛰다가 카메라 뒤로 옮겼습니다. Live at the Bike의 공동 소유주이자 리드 프로듀서로서 최고 시청자를 2,500명에서 8,800명으로 키웠습니다. 현재는 World Series of Poker 미디어 팀의 탤런트 매니저입니다.", blocks: [
         { items: [{ alt: "2025 WSOP에서 SlayerS_BoxeR와 함께한 Wayne Chiang", caption: "WSOP 2025, SlayerS_BoxeR와 함께." }, { alt: "포커 프로 ElkY와 함께한 Wayne Chiang", caption: "ElkY와 함께." }] },
         { title: "시청하기", items: [{ title: "WSOP의 브이로거 붐", source: "PokerOrg Q&A" }, { title: "스타크래프트 챔피언, WSOP 탤런트 매니저", source: "The Flow Show · Jeff Gross" }, { title: "그는 포커로 수백만을 벌었다…", source: "Table 1 Podcast" }, { title: "Live at the Bike 전 소유주", source: "Chasing Poker Greatness" }, { title: "Wayne Chiang Poker", source: "YouTube 채널" }] },
+        { title: "출연작", items: [{ title: "Brain Games", source: "내셔널 지오그래픽 · 포커 플레이어 · 2020" }, { title: "World Series of Poker", source: "2023 메인 이벤트 파이널 테이블 · 1일 차" }, { title: "Live at the Bike", source: "2016년부터 해설 · 공동 총괄 프로듀서" }, { title: "Big Bet Poker", source: "코너 프로듀서 & 작가 · 2022–23" }] },
         { items: [["WSOP", "탤런트 매니저, 미디어 팀 · 브이로거 프로그램"], ["Live at the Bike", "공동 소유주 & 리드 프로듀서 · 최고 시청자 2,500 → 8,800"], ["PokerCraft", "Hellmuth, Negreanu, Greenstein과 함께한 팟캐스트"], ["Global Poker", "뱅크롤 챌린지 · 1위"]] },
-        { items: [{ label: "클래식 사이트의 포커 룸" }] },
+        { items: [{ label: "클래식 사이트의 포커 룸" }, { label: "IMDb 전체 출연 목록" }] },
       ] },
     },
     foundry: {
@@ -454,7 +456,7 @@ const SECTOR_T = {
         { items: [{ alt: "1999년 세계 챔피언십 트로피를 든 Wayne Chiang의 언론용 헤드샷", caption: "언론용 헤드샷, 시즌 1 트로피와 함께." }, { alt: "1999년 트로피들을 든 Wayne Chiang의 언론용 헤드샷", caption: "언론용 헤드샷, 1999년 트로피들과 함께." }, { alt: "각인된 1999년 세계 챔피언 트로피 클로즈업", caption: "D22-soso가 각인된 트로피 명판." }] },
         { title: "언론 & 미디어 키트", items: [{ label: "전체 미디어 키트 (.zip)" }, { label: "짧은 약력" }, { label: "긴 약력" }, { label: "팩트 시트" }, { label: "헤드샷 · 트로피" }, { label: "헤드샷 · PGL 시대" }, { label: "헤드샷 · 클로즈업" }] },
         { title: "한눈에 보기", items: [["1996–99", "C&C, 워크래프트 II, 스타크래프트 래더 1위"], ["1999", "브루드 워 시즌 1 세계 챔피언"], ["2001–02", "Magic 프로 투어 · 큐브 드래프트의 기원"], ["2007", "UC 샌디에이고 경제학 학사"], ["2015", "2 Hand Hold’em™ 발명"], ["2021", "Live at the Bike 매각"], ["2025", "WSOP 탤런트 매니저 · Betting on Yourself"]] },
-        { title: "다른 곳에서", items: [{ label: "LinkedIn" }, { label: "X @D22_soso" }, { label: "Instagram" }, { label: "YouTube" }, { label: "Liquipedia" }] },
+        { title: "다른 곳에서", items: [{ label: "LinkedIn" }, { label: "X @D22_soso" }, { label: "Instagram" }, { label: "YouTube" }, { label: "Liquipedia" }, { label: "IMDb" }] },
       ] },
     },
   },
@@ -467,6 +469,7 @@ const SECTOR_T = {
         { title: "档案访谈", items: [{ title: "Zombie Grub 访谈", source: "从 Case’s Ladder 岁月到首个官方世界冠军" }, { title: "Tasteless 与 Artosis 回顾", source: "与将这个舞台传承下去的解说们" }] },
         { title: "比赛纪录", items: [["1996", "《命令与征服》· Case’s Ladder 第一，单人及战队 · Team Synergy"], ["1997", "《魔兽争霸 II》· Kali 单人前三 · 与 Clan C4L 战队天梯第一"], ["1998年4月", "《星际争霸》· Case’s Ladder 第一，单人及战队"], ["1998年4月", "首个星际争霸赛事冠军 · Neutral Ground Mountain View"], ["1998年10月", "首位星际争霸赛事解说 · PGL 第三赛季"], ["1999年2月", "Battle.net 对 Kali · 二号种子"], ["1999年4月", "《母巢之战》第一赛季世界冠军 · 随机种族 · 2,500 美元"], ["1999年5月", "PGL 第四赛季 · 亚军 · 7,000 美元"], ["1999年6月", "美国对加拿大表演赛 · MVP，3–0"], ["1999年7月", "体育首尔 #5 · 世界冠军邀请赛第三名"], ["1999年9月", "Battle.net 世界冠军总决赛 · 第三名"]] },
         { title: "一手资料", items: [{ label: "暴雪第一赛季决赛报道" }, { label: "Liquipedia：Soso" }, { label: "完整游戏档案" }] },
+        { title: "当年报道", items: [{ label: "Wired · PGL 第四赛季决赛，1999年5月" }, { label: "GameSpot · PGL 第四赛季决赛，1999年5月" }, { label: "San Jose Mercury News · 1999年5月8日" }] },
       ] },
     },
     garden: {
@@ -493,8 +496,9 @@ const SECTOR_T = {
       exhibit: { kicker: "区域 04 · 扑克与媒体", title: "从牌桌到控制室", lede: "十余年的高额扑克职业选手，后来走到镜头之后。作为 Live at the Bike 的共同所有者兼首席制作人，他将峰值观众从 2,500 提升到 8,800。如今他是世界扑克系列赛媒体团队的人才经理。", blocks: [
         { items: [{ alt: "Wayne Chiang 与 SlayerS_BoxeR 在 2025 WSOP", caption: "WSOP 2025，与 SlayerS_BoxeR。" }, { alt: "Wayne Chiang 与扑克职业选手 ElkY", caption: "与 ElkY。" }] },
         { title: "收看收听", items: [{ title: "WSOP 的视频博主热潮", source: "PokerOrg 问答" }, { title: "星际冠军、WSOP 人才经理", source: "The Flow Show · Jeff Gross" }, { title: "他靠扑克赚了数百万……", source: "Table 1 Podcast" }, { title: "Live at the Bike 前所有者", source: "Chasing Poker Greatness" }, { title: "Wayne Chiang Poker", source: "YouTube 频道" }] },
+        { title: "荧幕亮相", items: [{ title: "Brain Games", source: "国家地理 · 扑克玩家 · 2020" }, { title: "World Series of Poker", source: "2023 主赛事决赛桌 · 第一天" }, { title: "Live at the Bike", source: "2016 年起担任解说 · 联合执行制片人" }, { title: "Big Bet Poker", source: "单元制片人兼编剧 · 2022–23" }] },
         { items: [["WSOP", "人才经理，媒体团队 · 视频博主计划"], ["Live at the Bike", "共同所有者兼首席制作人 · 峰值观众 2,500 → 8,800"], ["PokerCraft", "与 Hellmuth、Negreanu、Greenstein 的播客"], ["Global Poker", "资金挑战赛 · 第一名"]] },
-        { items: [{ label: "经典站点上的扑克展室" }] },
+        { items: [{ label: "经典站点上的扑克展室" }, { label: "IMDb 完整作品列表" }] },
       ] },
     },
     foundry: {
@@ -524,7 +528,7 @@ const SECTOR_T = {
         { items: [{ alt: "Wayne Chiang 手持 1999 年世界冠军奖杯的新闻头像", caption: "新闻头像，与第一赛季奖杯。" }, { alt: "Wayne Chiang 与 1999 年奖杯的新闻头像", caption: "新闻头像，与 1999 年奖杯。" }, { alt: "刻有铭文的 1999 年世界冠军奖杯特写", caption: "奖杯铭牌，刻着 D22-soso。" }] },
         { title: "新闻与媒体包", items: [{ label: "完整媒体包（.zip）" }, { label: "简短简介" }, { label: "详细简介" }, { label: "事实清单" }, { label: "头像 · 奖杯" }, { label: "头像 · PGL 时代" }, { label: "头像 · 特写" }] },
         { title: "一览", items: [["1996–99", "《命令与征服》《魔兽争霸 II》《星际争霸》天梯第一"], ["1999", "《母巢之战》第一赛季世界冠军"], ["2001–02", "万智牌职业巡回赛 · Cube Draft 起源"], ["2007", "加州大学圣地亚哥分校经济学学士"], ["2015", "发明 2 Hand Hold’em™"], ["2021", "Live at the Bike 被收购"], ["2025", "WSOP 人才经理 · 《Betting on Yourself》"]] },
-        { title: "其他平台", items: [{ label: "LinkedIn" }, { label: "X @D22_soso" }, { label: "Instagram" }, { label: "YouTube" }, { label: "Liquipedia" }] },
+        { title: "其他平台", items: [{ label: "LinkedIn" }, { label: "X @D22_soso" }, { label: "Instagram" }, { label: "YouTube" }, { label: "Liquipedia" }, { label: "IMDb" }] },
       ] },
     },
   },
