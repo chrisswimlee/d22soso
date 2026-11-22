@@ -405,7 +405,7 @@ const SECTOR_T = {
       exhibit: { kicker: "섹터 02 · 테이블탑 전략", title: "경쟁 플레이가 시작된 곳", lede: "실시간 전략 이전에 Magic이 있었습니다. Brian Weissman은 팔로알토의 Round Table Pizza에서 그를 경쟁 플레이로 이끌었고, 그는 프로 투어에 세 번 출전 자격을 얻었습니다. 래더 도전은 지금도 계속됩니다.", blocks: [
         { items: [{ alt: "Brian Weissman과 함께한 Wayne Chiang", caption: "그를 경쟁 Magic으로 이끈 Brian Weissman과 함께." }] },
         { items: [["프로 투어", "뉴욕 ’01 · 보스턴 ’02 · 총 3회 출전 자격"], ["예선", "PTQ 상위 8위 단골"]] },
-        { title: "여전히 도전 중", items: [["2004", "워크래프트 III · US West FFA 1위 · 팀전 2위"], ["2015 →", "하스스톤 · 전설 35위(스탠다드 NA) · 11위(와일드 NA)"], ["2018", "하스스톤 와일드 오픈 아메리카 · 상위 32위"], ["최근", "클래시 로얄 챌린저 · 리그 오브 레전드 다이아몬드 5 · Once Upon a Galaxy 1위"]] },
+        { title: "여전히 도전 중", items: [["2004", "워크래프트 III · US West FFA 1위 · 팀전 2위"], ["2015 →", "하스스톤 · 전설 35위(스탠다드 NA) · 11위(와일드 NA)"], ["2018", "하스스톤 와일드 오픈 아메리카 · 상위 32위"], ["최근", "Once Upon a Galaxy 1위"]] },
         { items: [{ alt: "하스스톤 전설 35위 스크린샷", caption: "전설 35위, 스탠다드 NA." }] },
         { items: [{ label: "Magic 룸" }, { label: "하스스톤 룸" }] },
       ] },
@@ -477,7 +477,7 @@ const SECTOR_T = {
       exhibit: { kicker: "区域 02 · 桌面策略", title: "竞技之路的起点", lede: "在即时战略之前，先有万智牌。Brian Weissman 在帕洛阿尔托一家 Round Table Pizza 将他带入竞技对局，他此后三次获得职业巡回赛资格，天梯攀登也从未停下。", blocks: [
         { items: [{ alt: "Wayne Chiang 与 Brian Weissman", caption: "与带他走进竞技万智牌的 Brian Weissman。" }] },
         { items: [["职业巡回赛", "纽约 ’01 · 波士顿 ’02 · 三次获得资格"], ["资格赛", "多次 PTQ 八强"]] },
-        { title: "仍在攀登", items: [["2004", "《魔兽争霸 III》· 美西 FFA 第一 · 组队第二"], ["2015 →", "《炉石传说》· 传说第 35 名（标准 NA）· 第 11 名（狂野 NA）"], ["2018", "炉石狂野公开赛美洲区 · 32 强"], ["近期", "《皇室战争》挑战者 · 《英雄联盟》钻石 5 · Once Upon a Galaxy 第一"]] },
+        { title: "仍在攀登", items: [["2004", "《魔兽争霸 III》· 美西 FFA 第一 · 组队第二"], ["2015 →", "《炉石传说》· 传说第 35 名（标准 NA）· 第 11 名（狂野 NA）"], ["2018", "炉石狂野公开赛美洲区 · 32 强"], ["近期", "Once Upon a Galaxy 第一"]] },
         { items: [{ alt: "《炉石传说》传说第 35 名截图", caption: "传说第 35 名，标准模式 NA。" }] },
         { items: [{ label: "万智牌展室" }, { label: "炉石传说展室" }] },
       ] },

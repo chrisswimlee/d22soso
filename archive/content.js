@@ -117,7 +117,7 @@ export const SECTORS = [
             ["2004", "Warcraft III · US West FFA #1 · Arranged Teams #2"],
             ["2015 →", "Hearthstone · Legend #35 Standard NA · #11 Wild NA"],
             ["2018", "Hearthstone Wild Open Americas · Top 32"],
-            ["Recent", "Clash Royale Challenger · League of Legends Diamond 5 · Once Upon a Galaxy #1"],
+            ["Recent", "Once Upon a Galaxy #1"],
           ],
         },
         { type: "gallery", items: [{ src: img("hearthstone-35-720"), alt: "Hearthstone Legend rank 35 screenshot", caption: "Legend #35, Standard NA." }] },

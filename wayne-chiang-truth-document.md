@@ -47,7 +47,7 @@ Single source of truth for the public portfolio. Confidence tiers:
 | Pre–Pro Tour | Consistent PTQ Top 8s; early custom format “The Cube” → Cube Draft | FIRST-PARTY (`rts-king.md`) |
 | 2001–02 | MTG Pro Tour NY ’01, Boston ’02 (qualified for 3) | FIRST-PARTY |
 | 2004 | Warcraft 3 US West FFA #1 / AT #2 | FIRST-PARTY (`rts-king.md`) |
-| 2002+ | Casual competitor: Clash Royale Challenger; League of Legends Diamond 5; Once Upon a Galaxy #1 | FIRST-PARTY (`rts-king.md`) |
+| 2002+ | Casual competitor: Once Upon a Galaxy #1 (Clash Royale Challenger and League of Legends Diamond 5 are true but kept off-site: only #1 / Legend-tier ranks are published) | FIRST-PARTY (`rts-king.md`) |
 | 2015– | Hearthstone: #35 Standard NA, #11 Wild NA, Top 32 Wild Open Americas 2018 | FIRST-PARTY (`rts-king.md`) |
 
 **Title framing (publishable):** First official Blizzard StarCraft: Brood War Season 1 Ladder Tournament World Champion; played Random. Do **not** claim he won the September 1999 World Championships (he placed 3rd; Patry won).
