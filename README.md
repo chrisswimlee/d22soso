@@ -18,9 +18,9 @@ Then visit [http://localhost:8080](http://localhost:8080).
 |------|------|
 | `index.html` | Main portfolio — hero, poker, StarCraft, book, IP, play, locate, about |
 | `gaming.html` | Gaming Archive — C&C, Warcraft, MTG, Cube, Hearthstone |
-| `app/privacy/` | 2 Hand Hold'em iOS Privacy Policy (`https://d22soso.com/app/privacy/`) |
-| `app/terms/` | 2 Hand Hold'em iOS Terms of Service (`https://d22soso.com/app/terms/`) |
-| `app/terms.pdf` | Official TOS PDF (September 4, 2026) |
+| `app/privacy/` | 2 Hand Hold'em privacy policy, iOS and Android (`https://d22soso.com/app/privacy/`). Last updated December 14, 2026, 18+. |
+| `app/terms/` | 2 Hand Hold'em terms, iOS and Android (`https://d22soso.com/app/terms/`). Last updated November 12, 2026, document v6, 18+. |
+| `app/terms.pdf` | Official TOS PDF (November 12, 2026) |
 | `vendor/` | Self-hosted ESM builds of Three.js + GSAP |
 | `style.css` | Brood War shell + per-tab themes |
 | `script.js` | Thin boot — chrome, motion, widgets, flair, intro; WebGL deferred |

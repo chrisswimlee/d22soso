@@ -6763,6 +6763,14 @@ body[data-page="legal"] {
   margin-top: 0;
 }
 
+.legal-doc h3 {
+  margin: 1.35rem 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
 .legal-doc p,
 .legal-doc ul,
 .legal-doc ol {
