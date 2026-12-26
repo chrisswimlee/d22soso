@@ -36,7 +36,7 @@ export const UI = {
     livingArchive: "The Living Archive",
     worldView: "World view",
     beneathArchive: "Beneath the archive",
-    introLead: "First Brood War World Champion, 1999",
+    introLead: "First official Brood War World Champion, 1999",
     introWsop: "WSOP Talent Manager",
     introInventor: "Inventor of 2 Hand Hold’em",
     startTour: "Start the tour",
@@ -92,7 +92,7 @@ export const UI = {
     enlargedPhoto: "Enlarged photo",
     closePhoto: "Close photo",
     enlarge: "Enlarge: {alt}",
-    loadingLine: "First Brood War World Champion, 1999",
+    loadingLine: "First official Brood War World Champion, 1999",
     enteringArchive: "Entering the archive",
     loadingAlt: "Wayne Chiang holding the 1999 world championship trophy",
     noscript: "This archive needs JavaScript. Visit the",
@@ -151,7 +151,7 @@ export const UI = {
     livingArchive: "살아있는 아카이브",
     worldView: "월드 뷰",
     beneathArchive: "아카이브 아래",
-    introLead: "1999년 최초의 브루드 워 세계 챔피언",
+    introLead: "1999년 최초의 공식 브루드 워 세계 챔피언",
     introWsop: "WSOP 탤런트 매니저",
     introInventor: "2 Hand Hold’em 발명가",
     startTour: "투어 시작하기",
@@ -207,7 +207,7 @@ export const UI = {
     enlargedPhoto: "확대된 사진",
     closePhoto: "사진 닫기",
     enlarge: "확대: {alt}",
-    loadingLine: "1999년 최초의 브루드 워 세계 챔피언",
+    loadingLine: "1999년 최초의 공식 브루드 워 세계 챔피언",
     enteringArchive: "아카이브에 입장 중",
     loadingAlt: "1999년 세계 챔피언십 트로피를 들고 있는 Wayne Chiang",
     noscript: "이 아카이브는 JavaScript가 필요합니다.",
@@ -266,7 +266,7 @@ export const UI = {
     livingArchive: "活档案馆",
     worldView: "世界视图",
     beneathArchive: "档案馆之下",
-    introLead: "1999 年首位《母巢之战》世界冠军",
+    introLead: "1999 年首位官方《母巢之战》世界冠军",
     introWsop: "WSOP 人才经理",
     introInventor: "2 Hand Hold’em 发明人",
     startTour: "开始导览",
@@ -322,7 +322,7 @@ export const UI = {
     enlargedPhoto: "放大的照片",
     closePhoto: "关闭照片",
     enlarge: "放大：{alt}",
-    loadingLine: "1999 年首位《母巢之战》世界冠军",
+    loadingLine: "1999 年首位官方《母巢之战》世界冠军",
     enteringArchive: "正在进入档案馆",
     loadingAlt: "Wayne Chiang 手持 1999 年世界冠军奖杯",
     noscript: "本档案馆需要 JavaScript。请访问",
@@ -391,7 +391,7 @@ const SECTOR_T = {
   ko: {
     arena: {
       name: "챔피언십 아레나", short: "아레나", tagline: "1999 · 월드 타이틀 · 아카이브 전시", keyAlt: "1999년 세계 챔피언십 트로피를 든 Wayne Chiang",
-      exhibit: { kicker: "섹터 01 · 실시간 전략", title: "최초의 브루드 워 세계 챔피언", lede: "1999년 4월 28일, 랜덤 종족으로 플레이한 D22-soso는 블리자드의 첫 공식 브루드 워 세계 챔피언십인 Battle.net 시즌 1에서 우승했습니다. 커맨드 앤 컨커부터 스타크래프트까지, 온라인 래더 정상을 지킨 3년의 정점이었습니다.", blocks: [
+      exhibit: { kicker: "섹터 01 · 실시간 전략", title: "최초의 공식 브루드 워 세계 챔피언", lede: "1999년 4월 28일, 랜덤 종족으로 플레이한 D22-soso는 블리자드의 첫 공식 브루드 워 세계 챔피언십인 Battle.net 시즌 1에서 우승했습니다. 커맨드 앤 컨커부터 스타크래프트까지, 온라인 래더 정상을 지킨 3년의 정점이었습니다.", blocks: [
         { items: [{ alt: "첫 공식 브루드 워 세계 챔피언십 대진표 아카이브 페이지", caption: "원본 대진표" }, { alt: "1999년 스타크래프트 트로피를 든 Wayne Chiang", caption: "1999년의 트로피들." }] },
         { title: "결승전", text: ["그의 여정은 Nautosoft, 신주영, Guillaume “Grrrr…” Patry를 거쳤습니다. Crexis(Chris Low)와의 결승은 Showdown에서 마지막까지 갔습니다.", "테란 절벽 전투에서 패한 뒤 보병, 고스트, 시즈 탱크로 재건해 35분 37초에 5게임을 마무리하며 2,500달러의 타이틀을 차지했습니다."] },
         { title: "아카이브 인터뷰", items: [{ title: "Zombie Grub 인터뷰", source: "Case’s Ladder 시절, 그리고 첫 공식 월드 타이틀" }, { title: "Tasteless & Artosis 회고", source: "씬을 이끌어 온 캐스터들과 함께" }] },
@@ -454,8 +454,8 @@ const SECTOR_T = {
       exhibit: { kicker: "섹터 07 · 미디어 & 라이선싱", title: "Wayne “D22-soso” Chiang", lede: "첫 공식 스타크래프트: 브루드 워 시즌 1 세계 챔피언(랜덤, 1999), 큐브 드래프트 선구자, 특허 카지노 게임 발명가, World Series of Poker 탤런트 매니저, 『Betting on Yourself』 공저자.", blocks: [
         {},
         { items: [{ alt: "1999년 세계 챔피언십 트로피를 든 Wayne Chiang의 언론용 헤드샷", caption: "언론용 헤드샷, 시즌 1 트로피와 함께." }, { alt: "1999년 트로피들을 든 Wayne Chiang의 언론용 헤드샷", caption: "언론용 헤드샷, 1999년 트로피들과 함께." }, { alt: "각인된 1999년 세계 챔피언 트로피 클로즈업", caption: "D22-soso가 각인된 트로피 명판." }] },
-        { title: "언론 & 미디어 키트", items: [{ label: "전체 미디어 키트 (.zip)" }, { label: "짧은 약력" }, { label: "긴 약력" }, { label: "팩트 시트" }, { label: "헤드샷 · 트로피" }, { label: "헤드샷 · PGL 시대" }, { label: "헤드샷 · 클로즈업" }] },
-        { title: "한눈에 보기", items: [["1996–99", "C&C, 워크래프트 II, 스타크래프트 래더 1위"], ["1999", "브루드 워 시즌 1 세계 챔피언"], ["2001–02", "Magic 프로 투어 · 큐브 드래프트의 기원"], ["2007", "UC 샌디에이고 경제학 학사"], ["2015", "2 Hand Hold’em™ 발명"], ["2021", "Live at the Bike 매각"], ["2025", "WSOP 탤런트 매니저 · Betting on Yourself"]] },
+        { title: "언론 & 미디어 키트", items: [{ label: "전체 미디어 키트 (.zip)" }, { label: "짧은 약력" }, { label: "긴 약력" }, { label: "팩트 시트" }, { label: "헤드샷 · 트로피" }, { label: "헤드샷 · 트로피, 인쇄용 (2200 × 3300)" }, { label: "헤드샷 · PGL 시대" }, { label: "헤드샷 · 클로즈업" }] },
+        { title: "한눈에 보기", items: [["1996–99", "C&C, 스타크래프트 래더 1위 · 워크래프트 II 팀 래더 1위"], ["1999", "브루드 워 시즌 1 세계 챔피언"], ["2001–02", "Magic 프로 투어 · 큐브 드래프트의 기원"], ["2007", "UC 샌디에이고 경제학 학사"], ["2015", "2 Hand Hold’em™ 발명"], ["2021", "Live at the Bike 매각"], ["2025", "WSOP 탤런트 매니저 · Betting on Yourself"]] },
         { title: "다른 곳에서", items: [{ label: "LinkedIn" }, { label: "X @D22_soso" }, { label: "Instagram" }, { label: "YouTube" }, { label: "Liquipedia" }, { label: "IMDb" }] },
       ] },
     },
@@ -463,7 +463,7 @@ const SECTOR_T = {
   zh: {
     arena: {
       name: "冠军竞技场", short: "竞技场", tagline: "1999 · 世界冠军 · 档案展品", keyAlt: "Wayne Chiang 手持 1999 年世界冠军奖杯",
-      exhibit: { kicker: "区域 01 · 即时战略", title: "首位《母巢之战》世界冠军", lede: "1999 年 4 月 28 日，使用随机种族的 D22-soso 赢得了 Battle.net 第一赛季——暴雪首个官方《母巢之战》世界冠军。这为他从《命令与征服》到《星际争霸》称霸线上天梯的三年画上了句号。", blocks: [
+      exhibit: { kicker: "区域 01 · 即时战略", title: "首位官方《母巢之战》世界冠军", lede: "1999 年 4 月 28 日，使用随机种族的 D22-soso 赢得了 Battle.net 第一赛季——暴雪首个官方《母巢之战》世界冠军。这为他从《命令与征服》到《星际争霸》称霸线上天梯的三年画上了句号。", blocks: [
         { items: [{ alt: "首个官方《母巢之战》世界冠军对阵表档案页", caption: "原始对阵表" }, { alt: "Wayne Chiang 与他的 1999 年星际争霸奖杯", caption: "1999 年的奖杯。" }] },
         { title: "决赛", text: ["他的晋级之路先后经过 Nautosoft、申柱荣（Shin Ju Young）和 Guillaume “Grrrr…” Patry。与 Crexis（Chris Low）的决赛在 Showdown 上打满全场。", "在一场人族悬崖战失利后，他以步兵、幽灵和攻城坦克重整旗鼓，在 35:37 拿下第五局，赢得 2,500 美元冠军。"] },
         { title: "档案访谈", items: [{ title: "Zombie Grub 访谈", source: "从 Case’s Ladder 岁月到首个官方世界冠军" }, { title: "Tasteless 与 Artosis 回顾", source: "与将这个舞台传承下去的解说们" }] },
@@ -526,8 +526,8 @@ const SECTOR_T = {
       exhibit: { kicker: "区域 07 · 媒体与授权", title: "Wayne “D22-soso” Chiang", lede: "首个官方《星际争霸：母巢之战》第一赛季世界冠军（随机种族，1999）、Cube Draft 先驱、专利赌场游戏发明人、世界扑克系列赛人才经理，以及《Betting on Yourself》合著者。", blocks: [
         {},
         { items: [{ alt: "Wayne Chiang 手持 1999 年世界冠军奖杯的新闻头像", caption: "新闻头像，与第一赛季奖杯。" }, { alt: "Wayne Chiang 与 1999 年奖杯的新闻头像", caption: "新闻头像，与 1999 年奖杯。" }, { alt: "刻有铭文的 1999 年世界冠军奖杯特写", caption: "奖杯铭牌，刻着 D22-soso。" }] },
-        { title: "新闻与媒体包", items: [{ label: "完整媒体包（.zip）" }, { label: "简短简介" }, { label: "详细简介" }, { label: "事实清单" }, { label: "头像 · 奖杯" }, { label: "头像 · PGL 时代" }, { label: "头像 · 特写" }] },
-        { title: "一览", items: [["1996–99", "《命令与征服》《魔兽争霸 II》《星际争霸》天梯第一"], ["1999", "《母巢之战》第一赛季世界冠军"], ["2001–02", "万智牌职业巡回赛 · Cube Draft 起源"], ["2007", "加州大学圣地亚哥分校经济学学士"], ["2015", "发明 2 Hand Hold’em™"], ["2021", "Live at the Bike 被收购"], ["2025", "WSOP 人才经理 · 《Betting on Yourself》"]] },
+        { title: "新闻与媒体包", items: [{ label: "完整媒体包（.zip）" }, { label: "简短简介" }, { label: "详细简介" }, { label: "事实清单" }, { label: "头像 · 奖杯" }, { label: "头像 · 奖杯，印刷尺寸（2200 × 3300）" }, { label: "头像 · PGL 时代" }, { label: "头像 · 特写" }] },
+        { title: "一览", items: [["1996–99", "《命令与征服》《星际争霸》天梯第一 ·《魔兽争霸 II》团队天梯第一"], ["1999", "《母巢之战》第一赛季世界冠军"], ["2001–02", "万智牌职业巡回赛 · Cube Draft 起源"], ["2007", "加州大学圣地亚哥分校经济学学士"], ["2015", "发明 2 Hand Hold’em™"], ["2021", "Live at the Bike 被收购"], ["2025", "WSOP 人才经理 · 《Betting on Yourself》"]] },
         { title: "其他平台", items: [{ label: "LinkedIn" }, { label: "X @D22_soso" }, { label: "Instagram" }, { label: "YouTube" }, { label: "Liquipedia" }, { label: "IMDb" }] },
       ] },
     },

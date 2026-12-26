@@ -21,7 +21,7 @@ Then visit [http://localhost:8080](http://localhost:8080).
 | `app/privacy/` | 2 Hand Hold'em privacy policy, iOS and Android (`https://d22soso.com/app/privacy/`). Last updated December 14, 2026, 18+. |
 | `app/terms/` | 2 Hand Hold'em terms, iOS and Android (`https://d22soso.com/app/terms/`). Last updated November 12, 2026, document v6, 18+. |
 | `app/terms.pdf` | Official TOS PDF (November 12, 2026) |
-| `vendor/` | Self-hosted ESM builds of Three.js + GSAP |
+| `vendor/` | Self-hosted ESM builds of Three.js, GSAP and Lenis (no CDN scripts) |
 | `style.css` | Brood War shell + per-tab themes |
 | `script.js` | Thin boot — chrome, motion, widgets, flair, intro; WebGL deferred |
 | `js/pref.js` | Shared motion / pointer prefs |

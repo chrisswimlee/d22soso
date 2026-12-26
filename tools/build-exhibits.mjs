@@ -13,11 +13,25 @@ let ui = UI.en;
 const HTML_LANG = { en: "en", ko: "ko", zh: "zh-Hans" };
 // Page chrome. Exhibit text itself comes from content.js and its translations in i18n.js.
 const CHROME = {
-  en: { open: "Open in the 3D archive", skip: "Skip to the exhibit", six: "six exhibits", archive: "The 3D archive", demo: "A playable 2 Hand Hold’em demo is in the <a href=\"{href}\">3D archive</a>.", exhibits: "Exhibits", language: "Language" },
-  ko: { open: "3D 아카이브에서 열기", skip: "전시 내용으로 건너뛰기", six: "여섯 개의 전시", archive: "3D 아카이브", demo: "플레이 가능한 2 Hand Hold’em 데모는 <a href=\"{href}\">3D 아카이브</a>에 있습니다.", exhibits: "전시", language: "언어" },
-  zh: { open: "在3D档案馆中打开", skip: "跳到展区内容", six: "六个展区", archive: "3D档案馆", demo: "可试玩的 2 Hand Hold’em 演示在<a href=\"{href}\">3D档案馆</a>中。", exhibits: "展区", language: "语言" },
+  en: { open: "Open in the 3D archive", skip: "Skip to the exhibit", archive: "The 3D archive", demo: "A playable 2 Hand Hold’em demo is in the <a href=\"{href}\">3D archive</a>.", exhibits: "Exhibits", language: "Language" },
+  ko: { open: "3D 아카이브에서 열기", skip: "전시 내용으로 건너뛰기", archive: "3D 아카이브", demo: "플레이 가능한 2 Hand Hold’em 데모는 <a href=\"{href}\">3D 아카이브</a>에 있습니다.", exhibits: "전시", language: "언어" },
+  zh: { open: "在3D档案馆中打开", skip: "跳到展区内容", archive: "3D档案馆", demo: "可试玩的 2 Hand Hold’em 演示在<a href=\"{href}\">3D档案馆</a>中。", exhibits: "展区", language: "语言" },
 };
 let loc = "en", chrome = CHROME.en;
+// "seven exhibits" in each language, counted from content.js so a new sector updates every footer.
+const COUNT = {
+  en: (n) => `${["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? n} exhibits`,
+  ko: (n) => `${["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"][n] ?? n} 개의 전시`,
+  zh: (n) => `${["零", "一", "两", "三", "四", "五", "六", "七", "八", "九", "十"][n] ?? n}个展区`,
+};
+// Search results show about 160 characters, so descriptions stop at a sentence or word before that.
+const clip = (text, max = 160) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("。"), cut.lastIndexOf("다. "));
+  if (stop > max * 0.5) return cut.slice(0, stop + 1).trim();
+  return cut.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+};
 const pathFor = (l, id) => (l === "en" ? `/${id}/` : `/${l}/${id}/`);
 const worldFor = (l, id) => (l === "en" ? `/#${id}` : `/?lang=${l}#${id}`);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -71,7 +85,8 @@ const VENUE_CSS = `.venue-map{width:100%;aspect-ratio:16/10;max-height:300px;mar
 function page(s, i, SECTORS) {
   const ex = s.exhibit;
   const url = `${SITE}${pathFor(loc, s.id)}`;
-  const title = `${ex.title} · ${s.name.replace(/^The /, "")} · Wayne “D22-soso” Chiang`;
+  const headline = /D22-soso/.test(ex.title) ? "" : `${ex.title} · `;
+  const title = `${headline}${s.name.replace(/^The /, "")} · Wayne “D22-soso” Chiang`;
   const k = s.key || {};
   const heroSrc = k.src ? abs(k.m ? k.src.replace(/\.webp(\?|$)/, "-m.webp$1") : k.src) : "";
   const heroClass = k.fit === "contain" && (k.ratio || 1) <= 1.3 ? "hero logo" : (k.ratio || 1) > 1.3 ? "hero wide" : "hero";
@@ -80,8 +95,9 @@ function page(s, i, SECTORS) {
   const alternates = LOCALES.map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l.code]}" href="${SITE}${pathFor(l.code, s.id)}" />`).join("\n") +
     `\n<link rel="alternate" hreflang="x-default" href="${SITE}${pathFor("en", s.id)}" />`;
   const langs = `<nav class="langs" aria-label="${esc(chrome.language)}">${LOCALES.map((l) => `<a href="${pathFor(l.code, s.id)}" hreflang="${HTML_LANG[l.code]}" lang="${HTML_LANG[l.code]}"${l.code === loc ? ' aria-current="page"' : ""}>${esc(l.label)}</a>`).join("")}</nav>`;
-  const desc = ex.lede.length > 300 ? ex.lede.slice(0, 297).replace(/\s+\S*$/, "") + "…" : ex.lede;
-  const image = s.key?.src ? full(s.key.src.replace(/\?.*$/, "")) : `${SITE}/assets/img/og-living-archive.jpg`;
+  const desc = clip(ex.lede);
+  // Wide JPG share cards (1200 × 630) made by tools/build-share-cards.mjs; link previews crop tall or WebP images badly.
+  const image = `${SITE}/assets/img/og/${loc === "en" ? "" : `${loc}/`}${s.id}.jpg`;
   const prev = SECTORS[(i - 1 + SECTORS.length) % SECTORS.length], next = SECTORS[(i + 1) % SECTORS.length];
   const ld = {
     "@context": "https://schema.org",
@@ -106,9 +122,11 @@ ${alternates}
 <meta property="og:type" content="article" />
 <meta property="og:url" content="${url}" />
 <meta property="og:site_name" content="D22-soso" />
-<meta property="og:title" content="${esc(ex.title)} · Wayne “D22-soso” Chiang" />
+<meta property="og:title" content="${esc(headline ? ex.title : s.name.replace(/^The /, ""))} · Wayne “D22-soso” Chiang" />
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:image" content="${esc(image)}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="${esc(s.key?.alt || "")}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#07080b" />
@@ -130,7 +148,7 @@ ${alternates}
 ${ex.blocks.map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : "")).join("\n")}
 </main>
 <nav class="exhibits wrap" aria-label="${esc(chrome.exhibits)}">
-<p class="eyebrow">${esc(ui.livingArchive)} · ${esc(chrome.six)}</p>
+<p class="eyebrow">${esc(ui.livingArchive)} · ${esc(COUNT[loc](SECTORS.length))}</p>
 <ol>${SECTORS.map((x) => `<li><a href="${pathFor(loc, x.id)}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(x.name)}</a></li>`).join("")}</ol>
 <p><a href="${pathFor(loc, prev.id)}" rel="prev">← ${esc(prev.short)}</a> · <a href="${pathFor(loc, next.id)}" rel="next">${esc(next.short)} →</a></p>
 </nav>
@@ -173,7 +191,7 @@ function licensingPage(L, sectors) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(lede)}" />
+<meta name="description" content="${esc(clip(lede))}" />
 <link rel="canonical" href="${url}" />
 ${alternates}
 <meta property="og:type" content="website" />
@@ -181,7 +199,10 @@ ${alternates}
 <meta property="og:site_name" content="D22-soso" />
 <meta property="og:title" content="${esc(L.title)}" />
 <meta property="og:description" content="${esc(lede)}" />
-<meta property="og:image" content="${SITE}/assets/img/twohh-logo-cut.webp" />
+<meta property="og:image" content="${SITE}/assets/img/og/${loc === "en" ? "" : `${loc}/`}licensing.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="2 Hand Hold’em logo" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#07080b" />
 <link rel="icon" href="/assets/img/apple-touch-icon.png" />
@@ -241,7 +262,7 @@ for (const { code } of LOCALES) {
 // Keep the sitemap in step: one entry per exhibit page, dated today.
 const today = new Date().toISOString().slice(0, 10);
 let map = await readFile("sitemap.xml", "utf8");
-map = map.replace(/\s*<url>\s*<loc>https:\/\/d22soso\.com\/((ko|zh)\/)?(arena|garden|broadcast|foundry|library|command|licensing)\/<\/loc>[\s\S]*?<\/url>/g, "");
+map = map.replace(/\s*<url>\s*<loc>https:\/\/d22soso\.com\/((ko|zh)\/)?(arena|garden|cube|broadcast|foundry|library|command|licensing)\/<\/loc>[\s\S]*?<\/url>/g, "");
 const entries = LOCALES.flatMap(({ code }) => [...SECTORS.map((s) => s.id), "licensing"].map((id) => `  <url>\n    <loc>${SITE}${pathFor(code, id)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${id === "licensing" ? (code === "en" ? "0.9" : "0.8") : code === "en" ? "0.8" : "0.7"}</priority>\n  </url>`)).join("\n");
 map = map.replace("</urlset>", `${entries}\n</urlset>`);
 await writeFile("sitemap.xml", map);

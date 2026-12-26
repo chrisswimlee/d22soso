@@ -6795,8 +6795,11 @@ body[data-page="legal"] {
   margin: 0.35rem 0;
 }
 
-.legal-doc a {
+.legal-doc a,
+.legal-meta a {
   color: var(--gold-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .legal-doc a:hover {

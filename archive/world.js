@@ -1219,7 +1219,8 @@ export function createWorld({ canvas, sectors, artifacts, chrono = [], reduced, 
     built.g.updateMatrixWorld(true);
     const signAt = built.g.localToWorld(new THREE.Vector3(0, 0, SIGN.z));
     const seat = SIGN.bottom;
-    sign.head.position.set(signAt.x, PLATEAU_TOP + seat + sign.h / 2 + 0.12, signAt.z);
+    // `lift` raises a board that would otherwise sit behind a neighbour from the opening view.
+    sign.head.position.set(signAt.x, PLATEAU_TOP + seat + sign.h / 2 + 0.12 + (mobile ? 0 : s.key?.lift || 0), signAt.z);
     /* On a phone the island is small, so the desktop's size hierarchy leaves the cover and photos
        tiny beside the Arena. Every board shows about the same amount of picture; the Arena stays a step larger. */
     if (mobile) sign.head.scale.setScalar(clamp(Math.sqrt(MOBILE_SIGN_AREA / sign.shown) * (s.key?.hero && s.key.fit !== "contain" ? 1.18 : 1), 0.6, 1.6));

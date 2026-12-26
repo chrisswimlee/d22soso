@@ -21,7 +21,7 @@ export const SECTORS = [
     ground: "#2a2440",
     exhibit: {
       kicker: "Sector 01 · Real-time strategy",
-      title: "The first Brood War world champion",
+      title: "The first official Brood War world champion",
       lede:
         "On April 28, 1999, playing Random, D22-soso won Battle.net Season 1, Blizzard’s first official Brood War world championship. It capped three years at the top of the online ladders, from Command & Conquer to StarCraft.",
       blocks: [
@@ -88,7 +88,7 @@ export const SECTORS = [
   },
   {
     id: "garden",
-    key: { m: true, src: img("weissman-sign"), ratio: 1.78, alt: "Wayne Chiang with Brian Weissman", pos: "50% 50%", fit: "contain", zoom: 1, scale: 0.72 },
+    key: { m: true, src: img("weissman-sign"), ratio: 1.78, alt: "Wayne Chiang with Brian Weissman", pos: "50% 50%", fit: "contain", zoom: 1, scale: 0.72, lift: 5.2 },
     name: "The Strategy Garden",
     short: "Garden",
     era: "1995 – today",
@@ -350,6 +350,7 @@ export const SECTORS = [
             { label: "Long bio", href: kit("wayne-chiang-bio-long.txt") },
             { label: "Fact sheet", href: kit("fact-sheet.txt") },
             { label: "Headshot · trophy", href: kit("headshot-trophy.jpg") },
+            { label: "Headshot · trophy, print size (2200 × 3300)", href: kit("headshot-trophy-print.jpg") },
             { label: "Headshot · PGL era", href: kit("headshot-pgl.jpg") },
             { label: "Headshot · close-up", href: kit("headshot-closeup.jpg") },
           ],
@@ -358,7 +359,7 @@ export const SECTORS = [
           type: "timeline",
           title: "At a glance",
           items: [
-            ["1996–99", "#1 on the C&C, Warcraft II, and StarCraft ladders"],
+            ["1996–99", "#1 on the C&C and StarCraft ladders · Warcraft II team ladder #1"],
             ["1999", "Brood War Season 1 World Champion", true],
             ["2001–02", "Magic Pro Tour · Cube Draft origins"],
             ["2007", "B.A. Economics, UC San Diego"],

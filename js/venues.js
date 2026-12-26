@@ -11,7 +11,7 @@ export const EMBED_URL = "https://www.google.com/maps/d/embed?mid=" + MAP_MID;
 
 /* West → east, matching the published My Maps folders. */
 export const VENUES = [
-  { name: "Silver Dollar Casino Seatac", region: "Washington", lat: 47.4301824, lon: -122.2947251 },
+  { name: "Silver Dollar Casino SeaTac", region: "Washington", lat: 47.4301824, lon: -122.2947251 },
   { name: "Desert Bluffs Poker Room", region: "Washington", lat: 46.211844, lon: -119.1930494 },
   { name: "The Commerce Casino & Hotel", region: "California", lat: 33.9990952, lon: -118.1450002 },
   { name: "The Office Card House", region: "Texas", lat: 29.6603495, lon: -98.6290437 },
