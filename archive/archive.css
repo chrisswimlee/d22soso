@@ -229,7 +229,7 @@ html[lang="ko"] .arrow-btn, html[lang="zh-Hans"] .arrow-btn { letter-spacing: 0.
 .gallery figure.has-path + figure { max-width: 280px; }
 /* The bracket path reads down the left, the trophy fills the right, so neither leaves an empty half. */
 .gallery.n2:has(figure.has-path) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.gallery.n2 figure.has-path { grid-column: auto; align-self: center; }
+.gallery.n2 figure.has-path { grid-column: auto; align-self: start; padding-top: 6px; }
 .gallery.n2 figure.has-path + figure { max-width: none; }
 .gallery.n2 figure.has-path .path { flex-direction: column; gap: 0; margin-bottom: 14px; border-left: 2px solid var(--rule-soft); padding-left: 14px; }
 .gallery.n2 figure.has-path .path li { padding: 5px 0; }

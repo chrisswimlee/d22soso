@@ -1,9 +1,9 @@
 /* D22: The Living Archive — modes, HUD, exhibits, tour, and fallbacks around the 3D world. */
-import { SECTORS as BASE_SECTORS, TOUR, CHRONO, ARTIFACTS as BASE_ARTIFACTS, EMAIL } from "./content.js?v=23";
+import { SECTORS as BASE_SECTORS, TOUR, CHRONO, ARTIFACTS as BASE_ARTIFACTS, EMAIL } from "./content.js?v=24";
 import { play, setSound, soundOn } from "./sound.js?v=1";
 import { mountDemo } from "./holdem.js?v=2";
-import { LOCALES, UI, detectLocale, persistLocale, makeT, localizeSectors, localizeArtifacts } from "./i18n.js?v=13";
-import { venueEmbedMarkup, loadVenues, mapsHref, VIEWER_URL } from "../js/venues.js?v=2";
+import { LOCALES, UI, detectLocale, persistLocale, makeT, localizeSectors, localizeArtifacts } from "./i18n.js?v=14";
+import { venueEmbedMarkup, loadVenues, mapsHref, VIEWER_URL } from "../js/venues.js?v=3";
 import { LICENSING } from "./licensing.js?v=1";
 
 /* ---------- localisation (EN source, KO / ZH overlays from i18n.js) ---------- */
@@ -41,7 +41,8 @@ const surfaceFound = () => SURFACE.reduce((n, a) => n + (foundArtifacts.has(a.id
 const buriedLeft = () => ARTIFACTS.some((a) => a.under && !foundArtifacts.has(a.id));
 /* ---------- progress: reading per exhibit, artifacts per sector ---------- */
 const readPct = (id) => Math.round(Math.min(1, read[id] || 0) * 100);
-const sectorArtifacts = (id) => ARTIFACTS.filter((a) => a.sector === id);
+// Buried artifacts stay secret until found, so the sector list adds up to the same total as the corner counter.
+const sectorArtifacts = (id) => ARTIFACTS.filter((a) => a.sector === id && (!a.under || foundArtifacts.has(a.id)));
 function syncProgress() {
   for (const l of labels) {
     l.bar.style.setProperty("--p", `${readPct(l.s.id)}%`);
@@ -946,7 +947,7 @@ function fallback() {
   else if (id === "play") openPlay();
 }
 async function boot() {
-    const { createWorld, webglAvailable } = await import("./world.js?v=82").catch((err) => { console.error(err); return {}; });
+    const { createWorld, webglAvailable } = await import("./world.js?v=83").catch((err) => { console.error(err); return {}; });
   if (!createWorld || !webglAvailable()) {
     fallback();
     return;
