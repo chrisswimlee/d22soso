@@ -13,9 +13,9 @@ let ui = UI.en;
 const HTML_LANG = { en: "en", ko: "ko", zh: "zh-Hans" };
 // Page chrome. Exhibit text itself comes from content.js and its translations in i18n.js.
 const CHROME = {
-  en: { open: "Open in the 3D archive", skip: "Skip to the exhibit", archive: "The 3D archive", demo: "A playable 2 Hand Hold’em demo is in the <a href=\"{href}\">3D archive</a>.", exhibits: "Exhibits", language: "Language" },
-  ko: { open: "3D 아카이브에서 열기", skip: "전시 내용으로 건너뛰기", archive: "3D 아카이브", demo: "플레이 가능한 2 Hand Hold’em 데모는 <a href=\"{href}\">3D 아카이브</a>에 있습니다.", exhibits: "전시", language: "언어" },
-  zh: { open: "在3D档案馆中打开", skip: "跳到展区内容", archive: "3D档案馆", demo: "可试玩的 2 Hand Hold’em 演示在<a href=\"{href}\">3D档案馆</a>中。", exhibits: "展区", language: "语言" },
+  en: { open: "Open in the 3D archive", skip: "Skip to the exhibit", archive: "The 3D archive", demo: "A playable 2 Hand Hold’em demo is in the <a href=\"{href}\">3D archive</a>.", exhibits: "Exhibits", language: "Language", prev: "Previous", next: "Next" },
+  ko: { open: "3D 아카이브에서 열기", skip: "전시 내용으로 건너뛰기", archive: "3D 아카이브", demo: "플레이 가능한 2 Hand Hold’em 데모는 <a href=\"{href}\">3D 아카이브</a>에 있습니다.", exhibits: "전시", language: "언어", prev: "이전", next: "다음" },
+  zh: { open: "在3D档案馆中打开", skip: "跳到展区内容", archive: "3D档案馆", demo: "可试玩的 2 Hand Hold’em 演示在<a href=\"{href}\">3D档案馆</a>中。", exhibits: "展区", language: "语言", prev: "上一个", next: "下一个" },
 };
 let loc = "en", chrome = CHROME.en;
 // "seven exhibits" in each language, counted from content.js so a new sector updates every footer.
@@ -40,15 +40,22 @@ const abs = (p) => (/^https?:/.test(p) ? p : "/" + String(p).replace(/^(\.\.\/|\
 const full = (p) => (/^https?:/.test(p) ? p : SITE + abs(p));
 const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "");
 
+// One row per link: the label, then an arrow that says where it goes (↗ another site, ↓ a file, → this site).
+const linkRow = (label, href, download = false) => {
+  const out = /^https?:/.test(href), mail = href.startsWith("mailto:");
+  const arrow = download ? "↓" : out ? "↗" : mail ? "✉" : "→";
+  return `<li><a href="${esc(href)}"${out ? ext(href) : ""}${download ? " download" : ""}><span>${esc(label)}</span><span class="arr" aria-hidden="true">${arrow}</span></a></li>`;
+};
+
 const BLOCKS = {
   gallery: (b) => `<div class="gallery">${b.items.map((it) => it.rounds
-    ? `<figure class="path"><ol>${it.rounds.map((r) => `<li>${esc(r)}</li>`).join("")}</ol><figcaption><a href="${esc(abs(it.src))}">${esc(it.caption)}</a></figcaption></figure>`
+    ? `<figure class="path"><p class="plabel">${esc(ui.pathLabel)}</p><ol>${it.rounds.map((r) => `<li>${esc(r)}</li>`).join("")}</ol><figcaption><a href="${esc(abs(it.src))}">${esc(it.caption)}</a></figcaption></figure>`
     : `<figure><img src="${esc(abs(it.src))}" alt="${esc(it.alt)}" loading="lazy" decoding="async" style="object-position:${esc(it.pos || "50% 50%")}" />${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`,
   story: (b) => `<section>${b.title ? `<h2>${esc(b.title)}</h2>` : ""}${b.text.map((p) => `<p>${esc(p)}</p>`).join("")}</section>`,
   quote: (b) => `<blockquote><p>${esc(b.text)}</p><cite>${esc(b.cite)}</cite></blockquote>`,
   timeline: (b) => `<section>${b.title ? `<h2>${esc(b.title)}</h2>` : ""}<ol class="timeline">${b.items.map(([d, t, key]) => `<li${key ? ' class="key"' : ""}><span>${esc(d)}</span><span>${esc(t)}</span></li>`).join("")}</ol></section>`,
   facts: (b) => `<dl class="facts">${b.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`,
-  links: (b) => `<section>${b.title ? `<h2>${esc(b.title)}</h2>` : ""}<ul class="links">${b.items.map((l) => `<li><a href="${esc(abs(l.href))}"${ext(l.href)}>${esc(l.label)}</a></li>`).join("")}</ul></section>`,
+  links: (b) => `<section>${b.title ? `<h2>${esc(b.title)}</h2>` : ""}<ul class="links">${b.items.map((l) => linkRow(l.label, abs(l.href))).join("")}</ul></section>`,
   media: (b) => `<section><h2>${esc(b.title)}</h2><ul class="cards">${b.items.map((m) => `<li><a href="${esc(m.href)}"${ext(m.href)}><strong>${esc(m.title)}</strong><span>${esc(m.source)}</span></a></li>`).join("")}</ul></section>`,
   monitors: (b) => BLOCKS.media(b),
   steps: (b) => `<section><h2>${esc(b.title)}</h2><ol class="steps">${b.items.map(([k, v]) => `<li><strong>${esc(k)}</strong> ${esc(v)}</li>`).join("")}</ol></section>`,
@@ -56,28 +63,31 @@ const BLOCKS = {
   book: (b) => `<figure class="book"><img src="${esc(abs(b.cover))}" alt="${esc(ui.bookCoverAlt)}" loading="lazy" /><figcaption><strong>${esc(ui.bookQuote)}</strong> ${esc(ui.bookDesc)}</figcaption></figure>`,
   contact: () => `<section class="contact"><p class="eyebrow">${esc(ui.contactEyebrow)}</p><p><a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a></p><p><a href="${pathFor(loc, "licensing")}">${esc(ui.licensingPage)}</a></p></section>`,
   venues: () => venueEmbedMarkup(ui.venueMapLabel),
-  downloads: (b) => `<section><h2>${esc(b.title)}</h2><ul class="links">${b.items.map((d) => `<li><a href="${esc(abs(d.href))}" download>${esc(d.label)}</a></li>`).join("")}</ul></section>`,
+  downloads: (b) => `<section><h2>${esc(b.title)}</h2><ul class="links">${b.items.map((d) => linkRow(d.label, abs(d.href), true)).join("")}</ul></section>`,
 };
 
 const CSS = `:root{--bg:#07080b;--panel:#101116;--ink:#ece8dc;--small:#b9b4a8;--rule:rgba(236,232,220,.14);--gold:#e8c44a;--display:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
 a{color:var(--gold)}a:hover{color:#fff}.skip{position:absolute;left:8px;top:-60px;background:var(--gold);color:#07080b;padding:8px 12px;border-radius:6px}.skip:focus{top:8px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}header.top{border-bottom:1px solid var(--rule);padding:16px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}header.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule);padding:12px 0;background:rgba(7,8,11,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font:600 17px var(--display);color:var(--ink);text-decoration:none}.cta{display:inline-block;background:var(--gold);color:#07080b;font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;border-radius:6px;text-decoration:none}.cta:hover{color:#07080b;background:#f3d571}
-main{padding:40px 0 56px}.head{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:start}.head:not(:has(figure)){grid-template-columns:1fr}.hero{margin:6px 0 0;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:radial-gradient(circle,#1f2a24,#0c0d11);box-shadow:0 0 28px rgba(232,196,74,.16)}.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0;display:block}.hero.logo img{object-fit:contain;padding:14px;background:none}.hero.wide img{aspect-ratio:16/9}
+main.wrap{padding-top:44px;padding-bottom:56px}.head{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:start}.head:not(:has(figure)){grid-template-columns:1fr}.hero{margin:6px 0 0;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:radial-gradient(circle,#1f2a24,#0c0d11);box-shadow:0 0 28px rgba(232,196,74,.16)}.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0;display:block}.hero.logo img{object-fit:contain;padding:14px;background:none}.hero.wide img{aspect-ratio:16/9}
 .langs{display:flex;gap:10px;font:500 13px var(--mono)}.langs [aria-current]{color:var(--ink);text-decoration:none}.kicker,.eyebrow{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}h1{font:700 clamp(30px,6vw,46px)/1.08 var(--display);margin:8px 0 16px;letter-spacing:-.02em}
-h2{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}.lede{font-size:19px;color:var(--ink)}p{max-width:66ch}
+h2{font:600 22px/1.25 var(--display);letter-spacing:-.01em;margin:52px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}.lede{font-size:19px;color:var(--ink)}section{scroll-margin-top:72px}p{max-width:66ch}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0}figure{margin:0}figure img{width:100%;height:auto;border-radius:6px;background:#000;display:block}.gallery figure img{max-height:560px;object-fit:cover}
 html[lang="ko"] body{word-break:keep-all;overflow-wrap:anywhere}figcaption{font-size:14px;color:var(--small);margin-top:6px}
-.path ol{list-style:none;margin:0 0 8px;padding:0 0 0 14px;border-left:2px solid var(--rule)}.path li{font:600 17px/1.9 var(--display)}.path li:last-child{color:var(--gold)}
+.plabel{margin:0 0 8px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--small)}.path ol{list-style:none;margin:0 0 8px;padding:0 0 0 14px;border-left:2px solid var(--rule)}.path li{font:600 17px/1.9 var(--display)}.path li:last-child{color:var(--gold)}
 blockquote{margin:28px 0;padding:4px 0 4px 18px;border-left:3px solid var(--gold);font-size:19px}cite{display:block;font:500 12px var(--mono);color:var(--small);font-style:normal;margin-top:6px}
 .timeline{list-style:none;padding:0;margin:0}.timeline li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}.timeline li span:first-child{font:500 13px var(--mono);color:var(--small)}.timeline li.key span:last-child{color:var(--gold)}
 .facts{margin:24px 0;display:grid;gap:0}.facts div{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}dt{font:500 13px var(--mono);color:var(--small)}dd{margin:0}
-.links,.cards{list-style:none;padding:0;margin:0;display:grid;gap:8px}.cards a{display:grid;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink)}.cards a:hover{border-color:var(--gold)}.cards span{font-size:14px;color:var(--small)}
-.steps{padding-left:20px}.steps li{margin:6px 0}.book{display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center;margin:24px 0}.book img{aspect-ratio:2/3}.note{color:var(--small)}
-nav.exhibits{border-top:1px solid var(--rule);padding:24px 20px 40px}nav.exhibits ol{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font:500 14px var(--mono)}nav.exhibits [aria-current]{color:var(--ink);text-decoration:none}
-footer{font:500 13px var(--mono);color:var(--small);padding-bottom:40px}
-@media (max-width:560px){.head{grid-template-columns:1fr;gap:16px}.hero{max-width:200px;order:-1}.hero.wide{max-width:none}.facts div,.book{grid-template-columns:1fr}.timeline li{grid-template-columns:80px 1fr}body{font-size:16px}}`;
+.links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}.links a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}.links a:hover{color:var(--gold)}.links .arr{font:500 16px var(--body);color:var(--gold);flex:none}.links a:hover .arr{transform:translateX(2px)}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:8px}.cards a{display:grid;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink)}.cards a:hover{border-color:var(--gold)}.cards span{font-size:14px;color:var(--small)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:st}.steps li{counter-increment:st;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--rule)}.steps li::before{content:counter(st);position:absolute;left:0;top:9px;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:500 13px var(--mono);color:var(--gold)}.steps strong{display:block;font:600 16px var(--display)}.book{display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center;margin:24px 0}.book img{aspect-ratio:2/3}.note{color:var(--small)}
+nav.exhibits{border-top:1px solid var(--rule);padding-top:32px;padding-bottom:40px}.pn{display:flex;justify-content:space-between;gap:12px;margin:0 0 28px}.pn a{flex:1 1 0;display:grid;gap:2px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink)}.pn a:hover{border-color:var(--gold)}.pn a[rel=next]{text-align:right}.pn small{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.pn b{font:600 18px var(--display)}
+nav.exhibits ol{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}nav.exhibits ol a{display:grid;grid-template-columns:28px 1fr;column-gap:6px;padding:10px 12px;border-left:2px solid var(--accent,var(--gold));background:var(--panel);border-radius:0 3px 3px 0;text-decoration:none;color:var(--ink);height:100%}nav.exhibits ol a:hover{background:#171820}nav.exhibits ol a[aria-current]{background:color-mix(in srgb,var(--accent,var(--gold)) 22%,var(--panel))}nav.exhibits .n{font:500 13px/1.6 var(--mono);color:color-mix(in srgb,var(--accent,var(--gold)) 55%,#fff);grid-row:span 2}nav.exhibits b{font:600 15px/1.35 var(--display)}nav.exhibits ol span:last-child{font-size:13px;line-height:1.4;color:var(--small)}
+.contact{margin:28px 0;padding:16px 20px;border-left:2px solid var(--gold);background:var(--panel);border-radius:0 8px 8px 0}.contact p{margin:6px 0}.contact a[href^="mailto"]{font:600 22px var(--display);overflow-wrap:anywhere}
+footer{font:500 13px var(--mono);color:var(--small);padding-bottom:40px}footer a{color:var(--small)}footer a:hover{color:var(--gold)}
+@media (max-width:560px){.head{grid-template-columns:1fr;gap:16px}.hero{max-width:200px;order:-1}.hero.wide{max-width:none}.facts div,.book{grid-template-columns:1fr}.timeline li{grid-template-columns:80px 1fr}body{font-size:16px}h2{font-size:20px}header.top .cta{padding:8px 10px;font-size:12px}.pn b{font-size:16px}main.wrap{padding-top:28px}}`;
 
 // Only the Foundry carries the venue map, so only its pages carry these rules.
 const VENUE_CSS = `.venue-map{width:100%;aspect-ratio:16/10;max-height:300px;margin:24px 0;border-radius:6px;overflow:hidden;background:#101116}.venue-map iframe{display:block;width:100%;height:100%;border:0}`;
@@ -148,9 +158,9 @@ ${alternates}
 ${ex.blocks.map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : "")).join("\n")}
 </main>
 <nav class="exhibits wrap" aria-label="${esc(chrome.exhibits)}">
+<div class="pn"><a href="${pathFor(loc, prev.id)}" rel="prev"><small>← ${esc(chrome.prev)}</small><b>${esc(prev.name.replace(/^The /, ""))}</b></a><a href="${pathFor(loc, next.id)}" rel="next"><small>${esc(chrome.next)} →</small><b>${esc(next.name.replace(/^The /, ""))}</b></a></div>
 <p class="eyebrow">${esc(ui.livingArchive)} · ${esc(COUNT[loc](SECTORS.length))}</p>
-<ol>${SECTORS.map((x) => `<li><a href="${pathFor(loc, x.id)}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(x.name)}</a></li>`).join("")}</ol>
-<p><a href="${pathFor(loc, prev.id)}" rel="prev">← ${esc(prev.short)}</a> · <a href="${pathFor(loc, next.id)}" rel="next">${esc(next.short)} →</a></p>
+<ol>${SECTORS.map((x, j) => `<li><a href="${pathFor(loc, x.id)}" style="--accent:${esc(x.accent)}"${x.id === s.id ? ' aria-current="page"' : ""}><span class="n">${String(j + 1).padStart(2, "0")}</span><b>${esc(x.name.replace(/^The /, ""))}</b><span>${esc(x.tagline || x.era)}</span></a></li>`).join("")}</ol>
 </nav>
 <footer class="wrap"><a href="${loc === "en" ? "/" : `/?lang=${loc}`}">${esc(chrome.archive)}</a> · <a href="/classic.html">${esc(ui.classicSite)}</a> · <a href="https://chrisswimlee.com" target="_blank" rel="noopener noreferrer">${esc(ui.designedBy || "Designed by chrisswimlee")}</a></footer>
 </body>
@@ -236,7 +246,7 @@ ${LICENSING_CSS}</style>
 <p class="sub">${esc(L.bonusTitle)}</p><table class="pay"><tbody>${BADUGI_BONUS.map(([n, pay]) => `<tr><td>${esc(L.bonusHigh.replace("{n}", n))}</td><td>${esc(pay)}</td></tr>`).join("")}</tbody></table>
 <p class="sub">${esc(L.patents)}</p><p>${patentLinks(PATENTS.badugi)}</p>
 <p class="sub">${esc(L.pending)}</p><p>${patentLinks([PATENTS.pending])}</p></section>
-<section><h2>${esc(L.pressTitle)}</h2><ul class="links">${L.press.map(([label, href]) => `<li><a href="${href}"${href.startsWith("/assets/") ? " download" : ""}>${esc(label)}</a></li>`).join("")}</ul></section>
+<section><h2>${esc(L.pressTitle)}</h2><ul class="links">${L.press.map(([label, href]) => linkRow(label, href, href.startsWith("/assets/"))).join("")}</ul></section>
 </main>
 <footer class="wrap"><a href="${loc === "en" ? "/" : `/?lang=${loc}`}">${esc(chrome.archive)}</a> · <a href="/classic.html">${esc(ui.classicSite)}</a> · <a href="https://chrisswimlee.com" target="_blank" rel="noopener noreferrer">${esc(ui.designedBy || "Designed by chrisswimlee")}</a></footer>
 </body>
