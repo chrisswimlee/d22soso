@@ -53,7 +53,9 @@ function syncProgress() {
     const pct = readPct(id);
     b.style.setProperty("--p", `${pct}%`);
     // "◆ 1/3" on screen; screen readers hear the word "Artifacts" instead of the symbol.
-    b.querySelector(".prog").replaceChildren(t("explored", { n: pct }), ...(arts.length ? [" · ",
+    // The era always shows; reading progress appears once a visitor has started the exhibit.
+    const era = byId(id).era;
+    b.querySelector(".prog").replaceChildren(era, ...(pct > 0 ? [" · ", t("explored", { n: pct })] : []), ...(arts.length ? [" · ",
       h("span", { "aria-hidden": "true", text: "◆ " }), h("span", { class: "sr-only", text: `${t("artifacts")} ` }), `${found}/${arts.length}`] : []));
   });
   if (current && mode === "exhibit") $("ex-progress").style.setProperty("--p", `${readPct(current)}%`);
@@ -91,6 +93,7 @@ const licensingHref = () => (locale === "en" ? "licensing/" : `${locale}/licensi
 const BLOCKS = {
   gallery: (b) => h("div", { class: `gallery n${b.items.length}` }, b.items.map((it) =>
     h("figure", { class: it.rounds ? "has-path" : "" },
+      it.rounds && h("p", { class: "mono path-label", text: t("pathLabel") }),
       it.rounds && h("ol", { class: "path" }, it.rounds.map((name, i, arr) =>
         h("li", { class: i === arr.length - 1 ? "key" : "" }, h("span", { text: name })))),
       it.rounds
@@ -167,7 +170,7 @@ function buildSectorList() {
   list.replaceChildren(...SECTORS.map((s, i) =>
     h("li", {}, h("button", { type: "button", "data-id": s.id, style: `--accent:${s.accent}`, onclick: () => go(s.id), onmouseenter: () => preview(s.id), onmouseleave: () => preview(null) },
       h("span", { class: "idx mono", text: String(i + 1).padStart(2, "0") }),
-      h("span", { class: "nm" }, h("strong", { text: s.name.replace(/^The /, "") }), h("span", { class: "mono", text: s.era }),
+      h("span", { class: "nm" }, h("strong", { text: s.name.replace(/^The /, "") }), h("span", { class: "tg", text: s.tagline }),
         h("span", { class: "prog mono" })),
       h("span", { class: "bar", "aria-hidden": "true" })))));
 }

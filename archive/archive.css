@@ -128,7 +128,7 @@ html[lang="ko"] { --display: "Space Grotesk", "Noto Sans KR", "Helvetica Neue", 
 html[lang="zh-Hans"] { --display: "Space Grotesk", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; --body: "IBM Plex Sans", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
 html[lang="ko"] .eyebrow, html[lang="zh-Hans"] .eyebrow,
 html[lang="ko"] .kicker, html[lang="zh-Hans"] .kicker,
-html[lang="ko"] .sec, html[lang="zh-Hans"] .sec { letter-spacing: 0.05em; }
+html[lang="ko"] .sec, html[lang="zh-Hans"] .sec { letter-spacing: 0; }
 html[lang="ko"] .btn-solid, html[lang="zh-Hans"] .btn-solid,
 html[lang="ko"] .btn-ghost, html[lang="zh-Hans"] .btn-ghost,
 html[lang="ko"] .btn-link, html[lang="zh-Hans"] .btn-link,
@@ -140,8 +140,8 @@ html[lang="ko"] .arrow-btn, html[lang="zh-Hans"] .arrow-btn { letter-spacing: 0.
 .top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }
 
 /* Sector rail. Solid, so a zoomed sign cannot show through the list. */
-.sectors { position: absolute; z-index: 4; left: var(--gut); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 264px; display: grid; justify-items: start; gap: 8px; }
-.sectors-panel { width: 100%; padding: 12px 8px 8px; background: #0c0d11; border: 1px solid var(--rule-soft); border-top: 1px solid var(--rule); border-radius: var(--r); }
+.sectors { position: absolute; z-index: 4; left: var(--gut); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 300px; display: grid; justify-items: start; gap: 8px; }
+.sectors-panel { width: 100%; max-height: calc(100dvh - 300px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 8px 8px; background: #0c0d11; border: 1px solid var(--rule-soft); border-top: 1px solid var(--rule); border-radius: var(--r); }
 .sectors-btn { background: #0c0d11; }
 .sectors-panel .eyebrow { padding: 0 4px; font-size: 13px; color: #f3efe4; }
 /* Only the caret turns over when the list is open, not the word beside it. */
@@ -157,6 +157,8 @@ html[lang="ko"] .arrow-btn, html[lang="zh-Hans"] .arrow-btn { letter-spacing: 0.
 .sectors .nm { display: grid; }
 .sectors strong { font: 600 15px/1.2 var(--display); }
 .sectors .nm span { font-size: 13px; color: #f3efe4; letter-spacing: 0.03em; }
+/* What each sector holds, in plain words, so the list reads as a table of contents. */
+.sectors .nm .tg { font: 400 13px/1.35 var(--body); color: #d9d4c7; letter-spacing: 0; margin: 1px 0 2px; }
 .sectors ol button.seen .idx::after { content: " ✓"; color: var(--small); }
 
 /* Readout: the selected node */
@@ -220,7 +222,9 @@ html[lang="ko"] .arrow-btn, html[lang="zh-Hans"] .arrow-btn { letter-spacing: 0.
 .ex-head h2, .list-ex h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.015em; }
 .lede { font-size: 17px; line-height: 1.6; color: var(--ink); margin: 14px 0 0; max-width: 62ch; }
 .ex-body { display: grid; gap: 28px; }
-.sec { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #f7f4ec; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--rule-soft); }
+/* Section headings read as headings: display type, sentence case, one hairline under. */
+.sec { font-family: var(--display); font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: #f7f4ec; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--rule-soft); }
+.path-label { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--small); }
 .story p { margin: 0 0 10px; max-width: 62ch; }
 
 .gallery { display: grid; gap: 10px; }
